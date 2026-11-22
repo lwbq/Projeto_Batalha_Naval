@@ -38,7 +38,7 @@ public class Game implements GameRM<Game> {
 		for (int i = 0; i < playerMatrix.length; i++) {
 			for (int j = 0; j < playerMatrix[i].length; j++) {
 				if (j == 0) {
-					JogoJogador += (i+1) + (" | ");
+					JogoJogador += i + (" | ");
 				}
 				JogoJogador += playerMatrix[i][j] + " | ";
 			}
@@ -54,7 +54,7 @@ public class Game implements GameRM<Game> {
 		for (int i = 0; i < opponentMatrix.length; i++) {
 			for (int j = 0; j < opponentMatrix[i].length; j++) {
 				if (j == 0) {
-					JogoOponente += (i+1) + (" | ");
+					JogoOponente += i + (" | ");
 				}
 				JogoOponente += opponentMatrix[i][j] + " | ";
 			}
@@ -64,27 +64,86 @@ public class Game implements GameRM<Game> {
 	}
 
 	public void manualPlayAt(int row, int col) {
-		// TODO Por implementar
+		for (int i = 0; i < opponentMatrix.length; i++) {
+			for (int j = 0; j < opponentMatrix[i].length; j++) {
+				if (i == row && j == col) {
+					if (opponentMatrix[row][col] == MISS_CHAR || opponentMatrix[row][col] == HIT_CHAR) {
+						return;
+					}
+					else if (opponentMatrix[row][col] == WATER_CHAR) {
+						opponentMatrix[row][col] = MISS_CHAR;
+						return;
+					}
+					else if (opponentMatrix[row][col] >= '1' && opponentMatrix[row][col] <= '5') {
+						IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[row][col]);
+						opponentMatrix[row][col] = HIT_CHAR;
+						return;
+					}
+				}
+			}
+		}
 	}
 
 	public void randomPlay() {
-		// TODO Por implementar
+		int randomRow = (int) (Math.random() * 10);
+		int randomCol = (int) (Math.random() * 10);
+		if (playerMatrix[randomRow][randomCol] == HIT_CHAR || playerMatrix[randomRow][randomCol] == MISS_CHAR) {
+			randomPlay();
+		}
+		else if (playerMatrix[randomRow][randomCol] == WATER_CHAR) {
+			playerMatrix[randomRow][randomCol] = MISS_CHAR;
+			return;
+		}
+		else if (playerMatrix[randomRow][randomCol] >= '1' && playerMatrix[randomRow][randomCol] <= '5') {
+			IO.println("Oponente acertou no seu barco de número " + playerMatrix[randomRow][randomCol]);
+			playerMatrix[randomRow][randomCol] = HIT_CHAR;
+			return;
+		}
 	}
 
 
 	public boolean isOver() {
-		// TODO Por implementar
-		return false;
+		for ( int i = 0; i < playerMatrix.length; i++) {
+			for ( int j = 0; j < playerMatrix[i].length; j++) {
+				if(playerMatrix[i][j] >= '1' && playerMatrix[i][j] <= '5') {
+					return false;
+				}
+			}
+		}
+		for ( int i = 0; i < opponentMatrix.length; i++) {
+			for ( int j = 0; j < opponentMatrix[i].length; j++) {
+				if(opponentMatrix[i][j] >= '1' && opponentMatrix[i][j] <= '5') {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 
 	public boolean playerWon() {
-		// TODO Por implementar
-		return false;
+		for ( int i = 0; i < opponentMatrix.length; i++) {
+			for ( int j = 0; j < opponentMatrix[i].length; j++) {
+				if(opponentMatrix[i][j] >= '1' && opponentMatrix[i][j] <= '5') {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 
 	public boolean opponentWon() {
-		// TODO Por implementar
-		return false;
+		for ( int i = 0; i < playerMatrix.length; i++) {
+			for ( int j = 0; j < playerMatrix[i].length; j++) {
+				if(playerMatrix[i][j] >= '1' && playerMatrix[i][j] <= '5') {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	Game (String filename) {
+
 	}
 
 	public void loadFrom(String filename) {
@@ -101,8 +160,10 @@ public class Game implements GameRM<Game> {
 	}
 
 
-	static void main(String[] args) {
+	 void main(String[] args) {
 		Game jogo = new Game();
+		manualPlayAt(5,3);
+		randomPlay();
 		System.out.println(jogo);
 	}
 
