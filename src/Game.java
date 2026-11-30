@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
 public class Game implements GameRM<Game> {
 
 	public final static char WATER_CHAR = ' ';
@@ -38,7 +43,7 @@ public class Game implements GameRM<Game> {
 		for (int i = 0; i < playerMatrix.length; i++) {
 			for (int j = 0; j < playerMatrix[i].length; j++) {
 				if (j == 0) {
-					JogoJogador += i + (" | ");
+					JogoJogador += (i+1) + (" | ");
 				}
 				JogoJogador += playerMatrix[i][j] + " | ";
 			}
@@ -54,7 +59,7 @@ public class Game implements GameRM<Game> {
 		for (int i = 0; i < opponentMatrix.length; i++) {
 			for (int j = 0; j < opponentMatrix[i].length; j++) {
 				if (j == 0) {
-					JogoOponente += i + (" | ");
+					JogoOponente += (i+1) + (" | ");
 				}
 				JogoOponente += opponentMatrix[i][j] + " | ";
 			}
@@ -147,7 +152,26 @@ public class Game implements GameRM<Game> {
 	}
 
 	public void loadFrom(String filename) {
-		// TODO Por implementar
+		try{
+			Scanner scanner = new Scanner(new File(filename));
+			for(int i = 0; i < playerMatrix.length; i++) {
+				String batata = "";
+				if(scanner.hasNextLine()) {
+					batata = scanner.nextLine();
+				}
+				for(int j = 0; j < playerMatrix[i].length; j++) {
+					if(j < batata.length()) {
+						playerMatrix[i][j] = batata.charAt(j);
+					} else {
+						playerMatrix[i][j] = WATER_CHAR;
+					}
+				}
+			}
+			scanner.close();
+		}
+		catch (FileNotFoundException e){
+			System.err.println("Erro na leitura do ficheiro");
+		}
 	}
 
 	public void save(String filename) {
@@ -164,7 +188,8 @@ public class Game implements GameRM<Game> {
 		Game jogo = new Game();
 		manualPlayAt(5,3);
 		randomPlay();
-		System.out.println(jogo);
+		loadFrom("lastGame.txt");
+		IO.println(jogo);
 	}
 
 
