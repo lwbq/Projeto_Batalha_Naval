@@ -23,13 +23,11 @@ public class Game implements GameRM<Game> {
 	}
 
 	public char[][] getPlayerMatrix() {
-		char[][] JogoJogador = playerMatrix;
-		return JogoJogador;
+		return playerMatrix;
 	}
 
 	public char[][] getOpponentMatrix() {
-		char[][] JogoOponente = opponentMatrix;
-		return JogoOponente;
+		return opponentMatrix;
 	}
 
 	@Override
