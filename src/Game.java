@@ -100,13 +100,13 @@ public class Game implements GameRM<Game> {
 					}
 					else if (opponentMatrix[row][col] == WATER_CHAR) {
 						opponentMatrix[row][col] = MISS_CHAR;
-						randomPlay();
+						computerPlay();
 						return;
 					}
 					else if (opponentMatrix[row][col] >= '1' && opponentMatrix[row][col] <= '5') {
 						IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[row][col]);
 						opponentMatrix[row][col] = HIT_CHAR;
-						randomPlay();
+						computerPlay();
 						return;
 					}
 				}
@@ -117,8 +117,6 @@ public class Game implements GameRM<Game> {
 	public void randomPlay() {
 		int randomRowJ = (int) (Math.random() * 10);
 		int randomColJ = (int) (Math.random() * 10);
-		int randomRowO = (int) (Math.random() * 10);
-		int randomColO = (int) (Math.random() * 10);
 		if (opponentMatrix[randomRowJ][randomColJ] == HIT_CHAR || opponentMatrix[randomRowJ][randomColJ] == MISS_CHAR) {
 			randomPlay();
 		}
@@ -126,9 +124,15 @@ public class Game implements GameRM<Game> {
 			opponentMatrix[randomRowJ][randomColJ] = MISS_CHAR;
 		}
 		else if (opponentMatrix[randomRowJ][randomColJ] >= '1' && opponentMatrix[randomRowJ][randomColJ] <= '5') {
-			IO.println("Jogador acertou no barco do oponente de número " + playerMatrix[randomRowJ][randomColJ]);
+			IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[randomRowJ][randomColJ]);
 			opponentMatrix[randomRowJ][randomColJ] = HIT_CHAR;
 		}
+		computerPlay();
+	}
+
+	private void computerPlay(){
+		int randomRowO = (int) (Math.random() * 10);
+		int randomColO = (int) (Math.random() * 10);
 		if (playerMatrix[randomRowO][randomColO] == HIT_CHAR || playerMatrix[randomRowO][randomColO] == MISS_CHAR) {
 			randomPlay();
 		}
