@@ -115,20 +115,20 @@ public class Game implements GameRM<Game> {
 	}
 
 	public void randomPlay() {
-		//int randomRowJ = (int) (Math.random() * 10);
-		//int randomColJ = (int) (Math.random() * 10);
+		int randomRowJ = (int) (Math.random() * 10);
+		int randomColJ = (int) (Math.random() * 10);
 		int randomRowO = (int) (Math.random() * 10);
 		int randomColO = (int) (Math.random() * 10);
-		//if (opponentMatrix[randomRowJ][randomColJ] == HIT_CHAR || opponentMatrix[randomRowJ][randomColJ] == MISS_CHAR) {
-		//	randomPlay();
-		//}
-		//else if (opponentMatrix[randomRowJ][randomColJ] == WATER_CHAR) {
-		//	opponentMatrix[randomRowJ][randomColJ] = MISS_CHAR;
-		//}
-		//else if (opponentMatrix[randomRowJ][randomColJ] >= '1' && opponentMatrix[randomRowJ][randomColJ] <= '5') {
-		//	IO.println("Jogador acertou no barco do oponente de número " + playerMatrix[randomRowJ][randomColJ]);
-		//	opponentMatrix[randomRowJ][randomColJ] = HIT_CHAR;
-		//}
+		if (opponentMatrix[randomRowJ][randomColJ] == HIT_CHAR || opponentMatrix[randomRowJ][randomColJ] == MISS_CHAR) {
+			randomPlay();
+		}
+		else if (opponentMatrix[randomRowJ][randomColJ] == WATER_CHAR) {
+			opponentMatrix[randomRowJ][randomColJ] = MISS_CHAR;
+		}
+		else if (opponentMatrix[randomRowJ][randomColJ] >= '1' && opponentMatrix[randomRowJ][randomColJ] <= '5') {
+			IO.println("Jogador acertou no barco do oponente de número " + playerMatrix[randomRowJ][randomColJ]);
+			opponentMatrix[randomRowJ][randomColJ] = HIT_CHAR;
+		}
 		if (playerMatrix[randomRowO][randomColO] == HIT_CHAR || playerMatrix[randomRowO][randomColO] == MISS_CHAR) {
 			randomPlay();
 		}
@@ -183,7 +183,7 @@ public class Game implements GameRM<Game> {
 		}
 		try{
 			Scanner scanner = new Scanner(new File(filename));
-			for(int i = 0; i < 21; i++) {
+			for(int i = 0; i <= 21; i++) {
 				String linha = scanner.nextLine();
 				if(i < 10) {
 					for(int j = 0; j < playerMatrix[i].length; j++) {
@@ -218,7 +218,7 @@ public class Game implements GameRM<Game> {
 		}
 		try {
 			PrintWriter writer = new PrintWriter(new File(filename));
-			for(int i = 0; i < 21; i++) {
+			for(int i = 0; i <= 21; i++) {
 				if(i < 10) {
 					for(int j = 0; j < playerMatrix[i].length; j++) {
 						writer.print(playerMatrix[i][j]);
