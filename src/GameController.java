@@ -7,14 +7,102 @@ public class GameController implements GameControllerRM<ColorImage> {
 		this.game = game;
 	}
 
+	public static final int SQUARE_SIZE = 40;
+	private ColorImage criaQuadrado(Color corDeFundo, char simbolo, Color corTexto){
+		ColorImage quadrado = new ColorImage(SQUARE_SIZE, SQUARE_SIZE, corDeFundo);
+		String texto = String.valueOf(simbolo);
+		quadrado.drawCenteredText(SQUARE_SIZE/2,SQUARE_SIZE/2,texto,SQUARE_SIZE/2,corTexto);
+		return quadrado;
+	}
+
+	public final Color preto = new Color(0,0,0);
+	public final Color azul = new Color(0,0,255);
+	public final Color vermelho = new Color(255,0,0);
+
+	private ColorImage Jogo(char[][] jogo){
+		ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
+		for(int i = 0; i < jogo.length; i++){
+			for(int j = 0; j < jogo[i].length; j++) {
+				ColorImage partes;
+				if (jogo[i][j] == ' ') {
+					partes = criaQuadrado(azul, ' ', preto);
+				} else if (jogo[i][j] == '•') {
+					partes = criaQuadrado(azul, '•', preto);
+				} else if (jogo[i][j] == 'X') {
+					partes = criaQuadrado(vermelho, 'X', preto);
+				} else {
+					partes = criaQuadrado(vermelho, jogo[i][j], preto);
+				}
+				for(int x = 0; x < SQUARE_SIZE; x++){
+					for(int y = 0; y < SQUARE_SIZE; y++){
+						grelha.setColor(j * SQUARE_SIZE + x, i * SQUARE_SIZE + y, partes.getColor(x,y));
+					}
+				}
+			}
+		}
+		return grelha;
+	}
+
+	private ColorImage Jogo(char[][] jogo, boolean esconderBarcos){
+		ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
+		for(int i = 0; i < jogo.length; i++){
+			for(int j = 0; j < jogo[i].length; j++) {
+				ColorImage partes;
+				if (jogo[i][j] == ' ') {
+					partes = criaQuadrado(azul, ' ', preto);
+				} else if (jogo[i][j] == '•') {
+					partes = criaQuadrado(azul, '•', preto);
+				} else if (jogo[i][j] == 'X') {
+					partes = criaQuadrado(vermelho, 'X', preto);
+				} else {
+					if (esconderBarcos) {
+							partes = criaQuadrado(azul, ' ', preto);
+					} else {
+						partes = criaQuadrado(vermelho, jogo[i][j], preto);
+					}
+				}
+				for(int x = 0; x < SQUARE_SIZE; x++){
+					for(int y = 0; y < SQUARE_SIZE; y++){
+						grelha.setColor(j * SQUARE_SIZE + x, i * SQUARE_SIZE + y, partes.getColor(x,y));
+					}
+				}
+			}
+		}
+		return grelha;
+	}
+
+	public final Color branco = new Color(255,255,255);
+	private ColorImage tabuleiroComCoordenadas(char[][] jogo, boolean esconderBarcos){
+		ColorImage tabuleiro = new ColorImage(11 * SQUARE_SIZE, 11 *SQUARE_SIZE, preto);
+		ColorImage grelha = Jogo(jogo, esconderBarcos);
+		for(int i = 0; i < 10; i++){
+			String texto = String.valueOf(1 + i);
+			tabuleiro.drawCenteredText(SQUARE_SIZE / 2,(i + 1) * SQUARE_SIZE + SQUARE_SIZE / 2,texto,SQUARE_SIZE/2, branco);
+		}
+		for(int j = 0; j < 10; j++){
+			String texto = String.valueOf((char) ('A' + j));
+			tabuleiro.drawCenteredText((j + 1) * SQUARE_SIZE + SQUARE_SIZE / 2,SQUARE_SIZE / 2,texto,SQUARE_SIZE/2, branco);
+		}
+
+		for(int i = 0; i < grelha.getWidth(); i++){
+			for(int j = 0; j < grelha.getHeight(); j++){
+				tabuleiro.setColor(i + SQUARE_SIZE, j + SQUARE_SIZE, grelha.getColor(i, j));
+			}
+		}
+		return tabuleiro;
+	}
+
 	public ColorImage getImage() {
-		// TODO Por implementar
-		ColorImage img = new ColorImage(300, 300, new Color(0, 255, 0));
-		img.drawCenteredText(150, 75, "ISCTE-IUL", 18, new Color(0, 0, 0));
-		img.drawCenteredText(150, 125, "Introdução à Programação", 18, new Color(0, 0, 0));
-		img.drawCenteredText(150, 175, "2026/2027", 18, new Color(0, 0, 0));
-		img.drawCenteredText(150, 250, "getImage() por completar...", 18, new Color(255, 0, 0));
-		return img;
+		ColorImage janela = new ColorImage(26 *  SQUARE_SIZE, 14 * SQUARE_SIZE, branco);
+		ColorImage tabuleiroJogador = tabuleiroComCoordenadas(game.getPlayerMatrix(), false);
+		ColorImage tabuleiroOponente = tabuleiroComCoordenadas(game.getOpponentMatrix(), true);
+		for (int x = 0; x < tabuleiroJogador.getWidth(); x++) {
+			for (int y = 0; y < tabuleiroJogador.getHeight(); y++) {
+				janela.setColor(x + SQUARE_SIZE, y + SQUARE_SIZE, tabuleiroJogador.getColor(x, y));
+				janela.setColor(x + tabuleiroJogador.getWidth() + 3 * SQUARE_SIZE, y + SQUARE_SIZE, tabuleiroOponente.getColor(x, y));
+			}
+		}
+		return janela;
 	}
 
 	public void commandHandler(String cmd) {
