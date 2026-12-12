@@ -247,8 +247,28 @@ public class Game implements GameRM<Game> {
 		}
 	}
 
+	private char[][] novoTabuleiro(){
+		char[][] tabuleiro = new char[10][10];
+		for (int i = 0; i < tabuleiro.length; i++) {
+			for (int j = 0; j < tabuleiro[i].length; j++) {
+				tabuleiro[i][j] = WATER_CHAR;
+			}
+		}
+		return tabuleiro;
+	}
+
+	private void colocarNavios(char[][] tabuleiro){
+
+		for (int i = 0; i < tabuleiro.length; i++) {
+			for (int j = 0; j < tabuleiro[i].length; j++) {
+
+			}
+		}
+	}
 	public Game createNewGame() {
-		// TODO Por implementar
+
+
+
 		return null;
 	}
 

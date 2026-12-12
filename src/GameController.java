@@ -152,12 +152,10 @@ public class GameController implements GameControllerRM<ColorImage> {
 				game.loadFrom("");
 				IO.println("jogo carregado de lastGame.txt");
 					}
-			}else if (texto.contains("load")){
-
 			}else if (texto.equals("new")){
-				game.createNewGame();
+				game = game.createNewGame();
 			}else {
-				throw new Exception("Comando ou Coordenada Inválida");
+				throw new Exception("Invalid command or coordinate ...");
 			}
 			leitor.close();
 		}
