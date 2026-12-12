@@ -111,7 +111,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 		try{
 			Scanner leitor = new Scanner(cmd);
 			String texto = leitor.next();
-			if(texto.equals("random")) {
+			if(texto.equals("random") || cmd.trim().isEmpty()){
 				game.randomPlay();
 			}else if (texto.equals("play")){
 
