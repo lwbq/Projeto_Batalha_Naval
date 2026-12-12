@@ -99,12 +99,13 @@ public class Game implements GameRM<Game> {
 						return;
 					}
 					else if (opponentMatrix[row][col] == WATER_CHAR) {
+						IO.println("Jogador disparou no número " + (char) ('A' + col) + (row+1));
 						opponentMatrix[row][col] = MISS_CHAR;
 						computerPlay();
 						return;
 					}
 					else if (opponentMatrix[row][col] >= '1' && opponentMatrix[row][col] <= '5') {
-						IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[row][col]);
+						IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[row][col] + " em " + (char) ('A' + col) + (row+1));
 						opponentMatrix[row][col] = HIT_CHAR;
 						computerPlay();
 						return;
@@ -115,33 +116,35 @@ public class Game implements GameRM<Game> {
 	}
 
 	public void randomPlay() {
-		int randomRowJ = (int) (Math.random() * 10);
-		int randomColJ = (int) (Math.random() * 10);
-		if (opponentMatrix[randomRowJ][randomColJ] == HIT_CHAR || opponentMatrix[randomRowJ][randomColJ] == MISS_CHAR) {
+		int randomRow = (int) (Math.random() * 10);
+		int randomCol = (int) (Math.random() * 10);
+		if (opponentMatrix[randomRow][randomCol] == HIT_CHAR || opponentMatrix[randomRow][randomCol] == MISS_CHAR) {
 			randomPlay();
 		}
-		else if (opponentMatrix[randomRowJ][randomColJ] == WATER_CHAR) {
-			opponentMatrix[randomRowJ][randomColJ] = MISS_CHAR;
+		else if (opponentMatrix[randomRow][randomCol] == WATER_CHAR) {
+			IO.println("Jogador disparou no número " + (char) ('A' + randomCol) + (randomRow+1));
+			opponentMatrix[randomRow][randomCol] = MISS_CHAR;
 		}
-		else if (opponentMatrix[randomRowJ][randomColJ] >= '1' && opponentMatrix[randomRowJ][randomColJ] <= '5') {
-			IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[randomRowJ][randomColJ]);
-			opponentMatrix[randomRowJ][randomColJ] = HIT_CHAR;
+		else if (opponentMatrix[randomRow][randomCol] >= '1' && opponentMatrix[randomRow][randomCol] <= '5') {
+			IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[randomRow][randomCol] + " em " + (char) ('A' + randomCol) + (randomRow+1));
+			opponentMatrix[randomRow][randomCol] = HIT_CHAR;
 		}
 		computerPlay();
 	}
 
 	private void computerPlay(){
-		int randomRowO = (int) (Math.random() * 10);
-		int randomColO = (int) (Math.random() * 10);
-		if (playerMatrix[randomRowO][randomColO] == HIT_CHAR || playerMatrix[randomRowO][randomColO] == MISS_CHAR) {
-			randomPlay();
+		int randomRow = (int) (Math.random() * 10);
+		int randomCol = (int) (Math.random() * 10);
+		if (playerMatrix[randomRow][randomCol] == HIT_CHAR || playerMatrix[randomRow][randomCol] == MISS_CHAR) {
+			computerPlay();
 		}
-		else if (playerMatrix[randomRowO][randomColO] == WATER_CHAR) {
-			playerMatrix[randomRowO][randomColO] = MISS_CHAR;
+		else if (playerMatrix[randomRow][randomCol] == WATER_CHAR) {
+			IO.println("Oponente disparou no número " + (char) ('A' + randomCol) + (randomRow+1));
+			playerMatrix[randomRow][randomCol] = MISS_CHAR;
 		}
-		else if (playerMatrix[randomRowO][randomColO] >= '1' && playerMatrix[randomRowO][randomColO] <= '5') {
-			IO.println("Oponente acertou no seu barco de número " + playerMatrix[randomRowO][randomColO]);
-			playerMatrix[randomRowO][randomColO] = HIT_CHAR;
+		else if (playerMatrix[randomRow][randomCol] >= '1' && playerMatrix[randomRow][randomCol] <= '5') {
+			IO.println("Oponente acertou no seu barco de número " + playerMatrix[randomRow][randomCol]  + " em " + (char) ('A' + randomCol) + (randomRow+1));
+			playerMatrix[randomRow][randomCol] = HIT_CHAR;
 		}
 	}
 
@@ -187,7 +190,7 @@ public class Game implements GameRM<Game> {
 		}
 		try{
 			Scanner scanner = new Scanner(new File(filename));
-			for(int i = 0; i <= 21; i++) {
+			for(int i = 0; i < 21; i++) {
 				String linha = scanner.nextLine();
 				if(i < 10) {
 					for(int j = 0; j < playerMatrix[i].length; j++) {
@@ -222,7 +225,7 @@ public class Game implements GameRM<Game> {
 		}
 		try {
 			PrintWriter writer = new PrintWriter(new File(filename));
-			for(int i = 0; i <= 21; i++) {
+			for(int i = 0; i < 21; i++) {
 				if(i < 10) {
 					for(int j = 0; j < playerMatrix[i].length; j++) {
 						writer.print(playerMatrix[i][j]);

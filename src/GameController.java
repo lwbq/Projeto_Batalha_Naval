@@ -1,3 +1,5 @@
+import java.io.File;
+import java.util.Scanner;
 
 public class GameController implements GameControllerRM<ColorImage> {
 
@@ -93,7 +95,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 	}
 
 	public ColorImage getImage() {
-		ColorImage janela = new ColorImage(26 *  SQUARE_SIZE, 14 * SQUARE_SIZE, branco);
+		ColorImage janela = new ColorImage(26 *  SQUARE_SIZE, 13 * SQUARE_SIZE, branco);
 		ColorImage tabuleiroJogador = tabuleiroComCoordenadas(game.getPlayerMatrix(), false);
 		ColorImage tabuleiroOponente = tabuleiroComCoordenadas(game.getOpponentMatrix(), true);
 		for (int x = 0; x < tabuleiroJogador.getWidth(); x++) {
@@ -106,7 +108,37 @@ public class GameController implements GameControllerRM<ColorImage> {
 	}
 
 	public void commandHandler(String cmd) {
-		// TODO Por implementar
-	
+		try{
+			Scanner leitor = new Scanner(cmd);
+			String texto = leitor.next();
+			if(texto.equals("random")){
+				game.randomPlay();
+			}else if(texto.equals("exit")){
+				game.save("");
+				System.exit(0);
+			}else if (texto.equals("save")){
+				game.save("");
+				IO.println("jogo salvo em lastGame.txt");
+			}else if (texto.contains("save")){
+				texto = texto.replace("save", "");
+				game.save(texto);
+				IO.println("jogo salvo em " + texto);
+			}else if (texto.equals("load")){
+				game.loadFrom("");
+				IO.println("jogo carregado de lastGame.txt");
+			}else if (texto.contains("load")){
+				texto = texto.replace("load", "");
+				game.loadFrom(texto);
+				IO.println("jogo carregado de" + texto);
+			}else if (texto.equals("new")){
+				game.createNewGame();
+			}else {
+				throw new Exception("Comando ou Coordenada Inválida");
+			}
+			leitor.close();
+		}
+		catch(Exception e) {
+			System.out.println(e.getMessage());
+		}
 	}
 }
