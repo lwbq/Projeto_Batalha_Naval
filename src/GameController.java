@@ -109,12 +109,28 @@ public class GameController implements GameControllerRM<ColorImage> {
 
 	public void commandHandler(String cmd) {
 		try{
+			if (cmd.trim().isEmpty()){
+				game.randomPlay();
+				return;
+			}
 			Scanner leitor = new Scanner(cmd);
 			String texto = leitor.next();
-			if(texto.equals("random") || cmd.trim().isEmpty()){
+			texto = texto.trim();
+			String coordenada = texto.toUpperCase();
+			if(texto.equals("random")){
 				game.randomPlay();
-			}else if (texto.equals("play")){
-
+			}else if (texto.charAt(0) >= 'A' && texto.charAt(0) <= 'J'){
+				char letra = texto.charAt(0);
+				int coluna = letra - 'A';
+				char numero = texto.charAt(1);
+				int linha =  numero - '1';
+				game.manualPlayAt(linha,coluna);
+			}else if (texto.charAt(0) >= 'a' && texto.charAt(0) <= 'j'){
+				char letra = texto.charAt(0);
+				int coluna = letra - 'a';
+				char numero = texto.charAt(1);
+				int linha =  numero - '1';
+				game.manualPlayAt(linha,coluna);
 			}else if(texto.equals("exit")){
 				game.save("");
 				System.exit(0);
