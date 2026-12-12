@@ -111,25 +111,33 @@ public class GameController implements GameControllerRM<ColorImage> {
 		try{
 			Scanner leitor = new Scanner(cmd);
 			String texto = leitor.next();
-			if(texto.equals("random")){
+			if(texto.equals("random")) {
 				game.randomPlay();
+			}else if (texto.equals("play")){
+
 			}else if(texto.equals("exit")){
 				game.save("");
 				System.exit(0);
 			}else if (texto.equals("save")){
-				game.save("");
-				IO.println("jogo salvo em lastGame.txt");
-			}else if (texto.contains("save")){
-				texto = texto.replace("save", "");
-				game.save(texto);
-				IO.println("jogo salvo em " + texto);
+				if(leitor.hasNext()){
+					texto = leitor.next();
+					game.save(texto);
+					IO.println("jogo salvo em " + texto);
+				} else {
+					game.save("");
+					IO.println("jogo salvo em lastGame.txt");
+				}
 			}else if (texto.equals("load")){
+				if (leitor.hasNext()){
+					texto = leitor.next();
+					game.loadFrom(texto);
+					IO.println("jogo carregado de" + texto);
+				} else {
 				game.loadFrom("");
 				IO.println("jogo carregado de lastGame.txt");
+					}
 			}else if (texto.contains("load")){
-				texto = texto.replace("load", "");
-				game.loadFrom(texto);
-				IO.println("jogo carregado de" + texto);
+
 			}else if (texto.equals("new")){
 				game.createNewGame();
 			}else {
