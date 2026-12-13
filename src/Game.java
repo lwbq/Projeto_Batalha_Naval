@@ -57,7 +57,8 @@ public class Game implements GameRM<Game> {
 
 	@Override
 	public String toString() {
-		String jogoJogador = "Jogador: \n"; //demonstra as matrizes em string
+		String jogoJogador = "Jogador: \n";
+		//demonstra as matrizes em string
 		jogoJogador += "    ";
 		for (int j = 0; j < playerMatrix[0].length; j++) {
 			jogoJogador += (char) ('A' + j) + "   ";
@@ -189,7 +190,13 @@ public class Game implements GameRM<Game> {
 	}
 
 	private void preencherLinha(char[] destino, String linha){
-
+		for (int j = 0; j < destino.length; j++) {
+			if (j < linha.length()) {
+				destino[j] = linha.charAt(j);
+			} else {
+				destino[j] = WATER_CHAR;
+			}
+		}
 	}
 
 	public void loadFrom(String filename) {
@@ -201,23 +208,11 @@ public class Game implements GameRM<Game> {
 			for(int i = 0; i < 2 * TAMANHO + 1; i++) {
 				String linha = scanner.nextLine();
 				if(i < TAMANHO) {
-					for(int j = 0; j < playerMatrix[i].length; j++) {
-						if(j < linha.length()) {
-							playerMatrix[i][j] = linha.charAt(j);
-						} else {
-							playerMatrix[i][j] = WATER_CHAR;
-						}
-					}
+					preencherLinha(playerMatrix[i], linha);
 				} else if (i == TAMANHO) {
 					//ignora linha
 				} else {
-					for(int j = 0; j < opponentMatrix[i-TAMANHO+1].length; j++) {
-							if(j < linha.length()) {
-								opponentMatrix[i-TAMANHO+1][j] = linha.charAt(j);
-							} else {
-								opponentMatrix[i-TAMANHO+1][j] = WATER_CHAR;
-							}
-						}
+					preencherLinha(opponentMatrix[i-(TAMANHO+1)], linha);
 				}
 			}
 			scanner.close();
@@ -242,8 +237,8 @@ public class Game implements GameRM<Game> {
 				} else if (i == TAMANHO) {
 					writer.println("----------");
 				} else  {
-					for(int j = 0; j < opponentMatrix[i-TAMANHO+1].length; j++) {
-						writer.print(opponentMatrix[i-TAMANHO+1][j]);
+					for(int j = 0; j < opponentMatrix[i-(TAMANHO+1)].length; j++) {
+						writer.print(opponentMatrix[i-(TAMANHO+1)][j]);
 					}
 					writer.println();
 				}
