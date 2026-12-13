@@ -105,17 +105,10 @@ public class GameController implements GameControllerRM<ColorImage> {
 		return janela;
 	}
 
-	private void jogarCoordenadaGrande(String texto) {
+	private void jogarCoordenada(String texto) {
+		texto = texto.toUpperCase();
 		char letra = texto.charAt(0);
 		int coluna = letra - 'A';
-		char numero = texto.charAt(1);
-		int linha =  numero - '1';
-		game.manualPlayAt(linha,coluna);
-	}
-
-	private void jogarCoordenadaPequena(String texto) {
-		char letra = texto.charAt(0);
-		int coluna = letra - 'a';
 		char numero = texto.charAt(1);
 		int linha =  numero - '1';
 		game.manualPlayAt(linha,coluna);
@@ -132,10 +125,6 @@ public class GameController implements GameControllerRM<ColorImage> {
 			texto = texto.trim();
 			if(texto.equals("random")){
 				game.randomPlay();
-			}else if (texto.charAt(0) >= 'A' && texto.charAt(0) <= 'J'){
-				jogarCoordenadaGrande(texto);
-			}else if (texto.charAt(0) >= 'a' && texto.charAt(0) <= 'j'){
-				jogarCoordenadaPequena(texto);
 			}else if(texto.equals("exit")){
 				game.save("");
 				System.exit(0);
@@ -144,7 +133,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 					texto = leitor.next();
 					game.save(texto);
 					IO.println("jogo salvo em " + texto);
-				} else {
+				}else {
 					game.save("");
 					IO.println("jogo salvo em lastGame.txt");
 				}
@@ -153,12 +142,14 @@ public class GameController implements GameControllerRM<ColorImage> {
 					texto = leitor.next();
 					game.loadFrom(texto);
 					IO.println("jogo carregado de" + texto);
-				} else {
+				}else {
 				game.loadFrom("");
 				IO.println("jogo carregado de lastGame.txt");
 					}
 			}else if (texto.equals("new")){
 				game = game.createNewGame();
+			}else if (texto.charAt(0) >= 'A' && texto.charAt(0) <= 'J' || texto.charAt(0) >= 'a' && texto.charAt(0) <= 'j'){
+				jogarCoordenada(texto);
 			}else {
 				throw new Exception("Invalid command or coordinate ...");
 			}
