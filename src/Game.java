@@ -106,7 +106,8 @@ public class Game implements GameRM<Game> {
 						return;
 					}
 					else if (opponentMatrix[row][col] >= '1' && opponentMatrix[row][col] <= '5') {
-						IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[row][col] + " em " + (char) ('A' + col) + (row+1));
+						IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[row][col] +
+								" em " + (char) ('A' + col) + (row+1));
 						opponentMatrix[row][col] = HIT_CHAR;
 						computerPlay();
 						return;
@@ -268,19 +269,19 @@ public class Game implements GameRM<Game> {
 			}
 		}
 		int rotacao = (int) (Math.random() * 4);
-		int[] colunas = { 0, 1, 2, 1 };
-		int[] linhas = { 1, 0, 1, 2 };
+		int[] colunas = { 0, 1, 2, 1 }; // colunas
+		int[] linhas = { 1, 0, 1, 2 }; // linhas
 		for (int i = 0; i < forma.length; i++) {
-			forma[i][colunas[rotacao]] = '5';
+			forma[i][colunas[rotacao]] = '5'; // pintar colunas de acordo com a rotacao
 		}
 		for (int j = 0; j < forma[0].length; j++) {
-			forma[linhas[rotacao]][j] = '5';
+			forma[linhas[rotacao]][j] = '5'; //pintar linhas de acordo com a mesma rotacao
 		}
 		return forma;
 	}
 
 	private char[][] criarReto(int tamanho, char simbolo) {
-		boolean horizontal = Math.random() < 0.5;
+		boolean horizontal = Math.random() < 0.5; // se for maior que 5 é false e escolhe um, e vice-versa
 		char[][] forma = horizontal ? new char[1][tamanho] : new char[tamanho][1];
 		for (int i = 0; i < forma.length; i++) {
 			for (int j = 0; j < forma[i].length; j++) {
@@ -295,7 +296,8 @@ public class Game implements GameRM<Game> {
 			for (int altura = -1; altura <= 1; altura++) {
 				int linha_livre = linha + comprimento;
 				int coluna_livre = coluna + altura;
-				if (linha_livre >= 0 && linha_livre < tab.length && coluna_livre >= 0 && coluna_livre < tab.length && tab[linha_livre][coluna_livre] != WATER_CHAR) {
+				if (linha_livre >= 0 && linha_livre < tab.length && coluna_livre >= 0 && coluna_livre < tab.length
+						&& tab[linha_livre][coluna_livre] != WATER_CHAR) {
 					return false;
 				}
 			}
@@ -307,11 +309,15 @@ public class Game implements GameRM<Game> {
 		for (int i = 0; i < forma.length; i++) {
 			for (int j = 0; j < forma[i].length; j++) {
 				if (forma[i][j] != WATER_CHAR && !zonaLivre(tab, linha + i, coluna + j)) {
-					return false;
+					return false; //se forma for diferente de WATER e não tiver zona livre dá falso
 				}
 			}
 		}
 		return true;
+	}
+
+	private void escreverForma(){
+
 	}
 
 	private boolean colocarForma(char[][] tab, char[][] forma) {

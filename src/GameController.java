@@ -19,9 +19,9 @@ public class GameController implements GameControllerRM<ColorImage> {
 	private final Color preto = new Color(0,0,0);
 	private final Color azul = new Color(0,0,255);
 	private final Color vermelho = new Color(255,0,0);
+	ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
 
 	private ColorImage jogo(char[][] jogo){
-		ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
 		for(int i = 0; i < jogo.length; i++){
 			for(int j = 0; j < jogo[i].length; j++) {
 				ColorImage partes;
@@ -45,7 +45,6 @@ public class GameController implements GameControllerRM<ColorImage> {
 	}
 
 	private ColorImage jogo(char[][] jogo, boolean esconderBarcos){
-		ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
 		for(int i = 0; i < jogo.length; i++){
 			for(int j = 0; j < jogo[i].length; j++) {
 				ColorImage partes;
@@ -106,6 +105,14 @@ public class GameController implements GameControllerRM<ColorImage> {
 		return janela;
 	}
 
+	private void jogarCoordenada(String texto) {
+		char letra = texto.charAt(0);
+		int coluna = letra - 'A';
+		char numero = texto.charAt(1);
+		int linha =  numero - '1';
+		game.manualPlayAt(linha,coluna);
+	}
+
 	public void commandHandler(String cmd) {
 		try{
 			if (cmd.trim().isEmpty()){
@@ -119,11 +126,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 			if(texto.equals("random")){
 				game.randomPlay();
 			}else if (texto.charAt(0) >= 'A' && texto.charAt(0) <= 'J'){
-				char letra = texto.charAt(0);
-				int coluna = letra - 'A';
-				char numero = texto.charAt(1);
-				int linha =  numero - '1';
-				game.manualPlayAt(linha,coluna);
+				jogarCoordenada(texto);
 			}else if (texto.charAt(0) >= 'a' && texto.charAt(0) <= 'j'){
 				char letra = texto.charAt(0);
 				int coluna = letra - 'a';
