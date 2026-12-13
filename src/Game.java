@@ -320,7 +320,7 @@ public class Game implements GameRM<Game> {
 
 	}
 
-	private boolean colocarForma(char[][] tab, char[][] forma) {
+	private boolean colocarForma(char[][] tab, char[][] forma) { //tenta
 		for (int tentativa = 0; tentativa < 500; tentativa++) {
 			int linha = (int) (Math.random() * (tab.length - forma.length + 1));
 			int coluna = (int) (Math.random() * (tab[0].length - forma[0].length + 1));
@@ -342,7 +342,7 @@ public class Game implements GameRM<Game> {
 		return colocarForma(tab, criarReto(tamanho, simbolo));
 	}
 
-	private boolean colocarNavios(char[][] tab) {
+	private boolean colocarNavios(char[][] tab) { // ve se da ou nao para colocar os vazios
 		if (!colocarForma(tab, criarPortaAvioes())) {
 			return false;
 		}
@@ -355,7 +355,7 @@ public class Game implements GameRM<Game> {
 		return true;
 	}
 
-	private char[][] tabuleiroAleatorio() {
+	private char[][] tabuleiroAleatorio() { // tenta ate todos os navios tarem colocados
 		while (true) {
 			char[][] tab = novoTabuleiro();
 			if (colocarNavios(tab)) {

@@ -19,7 +19,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 	private final Color preto = new Color(0,0,0);
 	private final Color azul = new Color(0,0,255);
 	private final Color vermelho = new Color(255,0,0);
-	ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
+	private ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
 
 	private ColorImage jogo(char[][] jogo){
 		for(int i = 0; i < jogo.length; i++){
@@ -105,9 +105,17 @@ public class GameController implements GameControllerRM<ColorImage> {
 		return janela;
 	}
 
-	private void jogarCoordenada(String texto) {
+	private void jogarCoordenadaGrande(String texto) {
 		char letra = texto.charAt(0);
 		int coluna = letra - 'A';
+		char numero = texto.charAt(1);
+		int linha =  numero - '1';
+		game.manualPlayAt(linha,coluna);
+	}
+
+	private void jogarCoordenadaPequena(String texto) {
+		char letra = texto.charAt(0);
+		int coluna = letra - 'a';
 		char numero = texto.charAt(1);
 		int linha =  numero - '1';
 		game.manualPlayAt(linha,coluna);
@@ -122,17 +130,12 @@ public class GameController implements GameControllerRM<ColorImage> {
 			Scanner leitor = new Scanner(cmd);
 			String texto = leitor.next();
 			texto = texto.trim();
-			String coordenada = texto.toUpperCase();
 			if(texto.equals("random")){
 				game.randomPlay();
 			}else if (texto.charAt(0) >= 'A' && texto.charAt(0) <= 'J'){
-				jogarCoordenada(texto);
+				jogarCoordenadaGrande(texto);
 			}else if (texto.charAt(0) >= 'a' && texto.charAt(0) <= 'j'){
-				char letra = texto.charAt(0);
-				int coluna = letra - 'a';
-				char numero = texto.charAt(1);
-				int linha =  numero - '1';
-				game.manualPlayAt(linha,coluna);
+				jogarCoordenadaPequena(texto);
 			}else if(texto.equals("exit")){
 				game.save("");
 				System.exit(0);
