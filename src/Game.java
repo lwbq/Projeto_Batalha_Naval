@@ -257,27 +257,79 @@ public class Game implements GameRM<Game> {
 		return tabuleiro;
 	}
 
+	private void colocarReto(char[][] tab, int tamanho, char simbolo){
+
+	}
+
 	private void colocarNavios(char[][] tabuleiro){
-
-		for (int i = 0; i < tabuleiro.length; i++) {
-			for (int j = 0; j < tabuleiro[i].length; j++) {
-
+		char[][] navio5 = new char[3][3];
+		int rotacao = (int) (Math.random() * 4);
+		for (int i = 0; i < navio5.length; i++) {
+			for (int j = 0; j < navio5[i].length; j++) {
+				navio5[i][j] = WATER_CHAR;
+			}
+		}
+		int[] colunas = {0, 1, 2, 1};
+		int[] linhas  = {1, 0, 1, 2};
+		for (int i = 0; i < navio5.length; i++) {
+			navio5[i][colunas[rotacao]] = '5';
+		}
+		for (int j = 0; j < navio5[0].length; j++) {
+			navio5[linhas[rotacao]][j] = '5';
+		}
+		int randomRow5 = (int) (Math.random() * 7);
+		int randomCol5 = (int) (Math.random() * 7);
+		for (int i = 0; i < navio5.length; i++) {
+			for (int j = 0; j < navio5[i].length; j++) {
+				if (navio5[i][j] != WATER_CHAR) {
+					tabuleiro[randomRow5 + i][randomCol5 + j] = navio5[i][j];
+				}
+			}
+		}
+		char [][] navio4 = new char[4][4];
+		for (int i = 0; i < navio4.length; i++) {
+			for (int j = 0; j < navio4[i].length; j++) {
+				navio4[i][j] = WATER_CHAR;
+			}
+		}
+		int escolha = (int) (Math.random() * 2);
+		if (escolha == 0) {
+			for (int i = 0; i < navio4.length; i++) {
+				navio4[i][rotacao] = '4';
+			}
+		} else {
+			for (int j = 0; j < navio4[0].length; j++) {
+				navio4[rotacao][j] = '4';
+			}
+		}
+		int randomRow4 = (int) (Math.random() * 6);
+		int randomCol4 = (int) (Math.random() * 6);
+		for (int i = 0; i < navio4.length; i++) {
+			for (int j = 0; j < navio4[i].length; j++) {
+				if (tabuleiro[randomRow4 + i][randomCol4 + j] == 5){
+					randomRow4 = (int) (Math.random() * 6);
+					randomCol4 = (int) (Math.random() * 6);
+				}
+			}
+		}
+		for (int i = 0; i < navio4.length; i++) {
+			for (int j = 0; j < navio4[i].length; j++) {
+				if (navio4[i][j] != WATER_CHAR) {
+					tabuleiro[randomRow4 + i][randomCol4 + j] = navio4[i][j];
+				}
 			}
 		}
 	}
+
 	public Game createNewGame() {
-
-
-
-		return null;
+		char[][] tabJog = novoTabuleiro();
+		colocarNavios(tabJog);
+		return new Game(tabJog, playerMatrix);
 	}
 
 
 	 void main(String[] args) {
-		Game jogo = new Game();
-		jogo.manualPlayAt(2,2);
-		jogo.manualPlayAt(3,2);
-		jogo.save("lastGame.txt");
+		Game jogo = createNewGame();
 		IO.println(jogo);
 	}
 
