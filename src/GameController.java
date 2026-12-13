@@ -1,4 +1,3 @@
-import java.io.File;
 import java.util.Scanner;
 
 public class GameController implements GameControllerRM<ColorImage> {
@@ -17,11 +16,11 @@ public class GameController implements GameControllerRM<ColorImage> {
 		return quadrado;
 	}
 
-	public final Color preto = new Color(0,0,0);
-	public final Color azul = new Color(0,0,255);
-	public final Color vermelho = new Color(255,0,0);
+	private final Color preto = new Color(0,0,0);
+	private final Color azul = new Color(0,0,255);
+	private final Color vermelho = new Color(255,0,0);
 
-	private ColorImage Jogo(char[][] jogo){
+	private ColorImage jogo(char[][] jogo){
 		ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
 		for(int i = 0; i < jogo.length; i++){
 			for(int j = 0; j < jogo[i].length; j++) {
@@ -45,7 +44,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 		return grelha;
 	}
 
-	private ColorImage Jogo(char[][] jogo, boolean esconderBarcos){
+	private ColorImage jogo(char[][] jogo, boolean esconderBarcos){
 		ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
 		for(int i = 0; i < jogo.length; i++){
 			for(int j = 0; j < jogo[i].length; j++) {
@@ -73,10 +72,10 @@ public class GameController implements GameControllerRM<ColorImage> {
 		return grelha;
 	}
 
-	public final Color branco = new Color(255,255,255);
+	private final Color branco = new Color(255,255,255);
 	private ColorImage tabuleiroComCoordenadas(char[][] jogo, boolean esconderBarcos){
 		ColorImage tabuleiro = new ColorImage(11 * SQUARE_SIZE, 11 *SQUARE_SIZE, preto);
-		ColorImage grelha = Jogo(jogo, esconderBarcos);
+		ColorImage grelha = jogo(jogo, esconderBarcos);
 		for(int i = 0; i < 10; i++){
 			String texto = String.valueOf(1 + i);
 			tabuleiro.drawCenteredText(SQUARE_SIZE / 2,(i + 1) * SQUARE_SIZE + SQUARE_SIZE / 2,texto,SQUARE_SIZE/2, branco);
