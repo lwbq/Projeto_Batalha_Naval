@@ -152,7 +152,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 				if (leitor.hasNext()){
 					texto = leitor.next();
 					game.loadFrom(texto);
-					IO.println("jogo carregado de" + texto);
+					IO.println("jogo carregado de " + texto);
 				}else {
 				game.loadFrom("");
 				IO.println("jogo carregado de lastGame.txt");
