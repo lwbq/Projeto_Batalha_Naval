@@ -107,22 +107,25 @@ public class GameController implements GameControllerRM<ColorImage> {
 
 	private void jogarCoordenada(String texto) {
 		texto = texto.toUpperCase();
-		char letra = texto.charAt(0);
-		int coluna = letra - 'A';
-		char numero = texto.charAt(1);
-		int linha =  numero - '1';
-		if (texto.length() == 2) {
-			game.manualPlayAt(linha,coluna);
-		}else {
-			char numero2 = texto.charAt(2);
-			if (numero2 == '0' && numero == '0') {
-				int linha2 = 9;
-				game.manualPlayAt(linha2,coluna);
-			} else {
-				throw new RuntimeException("Invalid command or coordinate ...");
+		if (texto.length() < 2 || texto.length() > 3) {
+			char letra = texto.charAt(0);
+			int coluna = letra - 'A';
+			char numero = texto.charAt(1);
+			int linha =  numero - '1';
+			if (texto.length() == 2) {
+				game.manualPlayAt(linha,coluna);
+			}else {
+				char numero2 = texto.charAt(2);
+				if (numero2 == '0' && numero == '1') {
+					int linha2 = 9;
+					game.manualPlayAt(linha2,coluna);
+				} else {
+					throw new RuntimeException("Invalid command or coordinate ...");
+				}
 			}
+		} else  {
+			throw new RuntimeException("Invalid command or coordinate ...");
 		}
-
 	}
 
 	public void commandHandler(String cmd) {
