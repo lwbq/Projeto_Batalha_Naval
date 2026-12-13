@@ -111,7 +111,18 @@ public class GameController implements GameControllerRM<ColorImage> {
 		int coluna = letra - 'A';
 		char numero = texto.charAt(1);
 		int linha =  numero - '1';
-		game.manualPlayAt(linha,coluna);
+		if (texto.length() == 2) {
+			game.manualPlayAt(linha,coluna);
+		}else {
+			char numero2 = texto.charAt(2);
+			if (numero2 == '0' && numero == '0') {
+				int linha2 = 9;
+				game.manualPlayAt(linha2,coluna);
+			} else {
+				throw new RuntimeException("Invalid command or coordinate ...");
+			}
+		}
+
 	}
 
 	public void commandHandler(String cmd) {
