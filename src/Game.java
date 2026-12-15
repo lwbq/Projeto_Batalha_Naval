@@ -93,30 +93,21 @@ public class Game implements GameRM<Game> {
 	}
 
 	public void manualPlayAt(int row, int col) {
-		for (int i = 0; i < opponentMatrix.length; i++) {
 			//joga pelo que o jogador manda e depois a cpu joga auto.
-			for (int j = 0; j < opponentMatrix[i].length; j++) {
-				if (i == row && j == col) {
 					if (opponentMatrix[row][col] == MISS_CHAR || opponentMatrix[row][col] == HIT_CHAR) {
 						IO.println("Jogada já feita.");
-						return;
 					}
 					else if (opponentMatrix[row][col] == WATER_CHAR) {
 						IO.println("Jogador disparou no número " + (char) ('A' + col) + (row+1));
 						opponentMatrix[row][col] = MISS_CHAR;
 						computerPlay();
-						return;
 					}
 					else if (opponentMatrix[row][col] >= '1' && opponentMatrix[row][col] <= '5') {
 						IO.println("Jogador acertou no barco do oponente de número " + opponentMatrix[row][col] +
 								" em " + (char) ('A' + col) + (row+1));
 						opponentMatrix[row][col] = HIT_CHAR;
 						computerPlay();
-						return;
 					}
-				}
-			}
-		}
 	}
 
 	public void randomPlay() {

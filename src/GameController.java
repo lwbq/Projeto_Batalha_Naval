@@ -19,7 +19,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 	private final Color preto = new Color(0,0,0);
 	private final Color azul = new Color(0,0,255);
 	private final Color vermelho = new Color(255,0,0);
-	private ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
+	private final ColorImage grelha = new ColorImage(10 * SQUARE_SIZE, 10 *SQUARE_SIZE);
 
 	private ColorImage jogo(char[][] jogo){
 		for(int i = 0; i < jogo.length; i++){
